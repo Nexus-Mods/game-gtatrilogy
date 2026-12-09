@@ -27,6 +27,7 @@ function registerGame(context: types.IExtensionContext, game: IGameInfo): void {
   context.registerGame({
     id: game.gameId,
     name: game.name,
+    shortName: game.shortName,
     mergeMods: true,
     queryPath: util.toBlue(() => findGame(game)),
     queryModPath: () => PAK_MODS_PATH,
