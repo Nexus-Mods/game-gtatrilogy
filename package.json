@@ -1,19 +1,20 @@
 {
   "name": "game-gtatrilogy",
   "description": "Vortex support for Grand Theft Auto: The Trilogy - The Definitive Edition",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "main": "./dist/index.js",
   "packageManager": "pnpm@11.10.0",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "bundle": "node ./build.mjs",
-    "build": "pnpm run bundle && extractInfo",
+    "build": "pnpm run bundle && extractInfo && node ./script/info-game-id.mjs",
     "pack": "pnpm run test && pnpm run build && node ./script/package.mjs",
     "pack-dev": "pnpm run build && node ./script/package.mjs --dev"
   },
   "config": {
-    "game": "GTA The Trilogy - The Definitive Edition"
+    "game": "GTA The Trilogy - The Definitive Edition",
+    "gameId": 4142
   },
   "author": "Black Tree Gaming Ltd.",
   "license": "GPL-3.0",
